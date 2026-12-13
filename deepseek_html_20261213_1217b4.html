@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Unit 3: Unusual Places — Vocabulary Interactive</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+
+    body {
+        background: linear-gradient(180deg, #f0fdfa 0%, #fefcf5 100%);
+        color: #134e4a;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        padding: 15px;
+    }
+
+    header { text-align: center; margin-bottom: 12px; width: 100%; }
+    h1 { color: #0f766e; font-size: 1.4rem; margin-bottom: 4px; line-height: 1.2; }
+    p.subtitle { color: #64748b; font-size: 0.85rem; font-weight: 500; }
+
+    /* Mode selector */
+    .mode-selector {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 15px;
+        width: 100%;
+        max-width: 680px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .mode-btn {
+        flex: 1 1 90px;
+        background-color: #ffffff;
+        color: #64748b;
+        border: 2px solid #cbd5e1;
+        padding: 9px 4px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.72rem;
+        transition: all 0.2s ease;
+        text-align: center;
+        min-width: 80px;
+    }
+    .mode-btn.active {
+        background: linear-gradient(135deg, #0d9488, #0f766e);
+        color: white;
+        border-color: #0f766e;
+        box-shadow: 0 4px 12px rgba(13,148,136,0.35);
+        transform: translateY(-1px);
+    }
+    .mode-btn:hover:not(.active) { border-color: #0d9488; color: #0f766e; }
+
+    /* ====== STUDY VIEW ====== */
+    .study-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 12px;
+        max-width: 720px;
+        width: 100%;
+    }
+    .category-title {
+        grid-column: 1 / -1;
+        font-size: 0.85rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #0f766e;
+        margin-top: 8px;
+        padding-bottom: 6px;
+        border-bottom: 2px solid #99f6e4;
+    }
+    .category-title:first-child { margin-top: 0; }
+    .study-card {
+        background: white;
+        padding: 14px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-left: 5px solid #0d9488;
+        transition: all 0.2s ease;
+    }
+    .study-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(13,148,136,0.15); }
+    .study-info { flex: 1; }
+    .study-info h3 { color: #0f766e; font-size: 1.05rem; margin-bottom: 3px; }
+    .study-info p.trans { font-weight: 700; color: #f97316; font-size: 0.9rem; margin-bottom: 2px; }
+    .study-info p.def { color: #64748b; font-size: 0.75rem; line-height: 1.3; }
+    .listen-icon-btn {
+        background: #ccfbf1;
+        color: #0f766e;
+        border: none;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        font-size: 1.1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-left: 10px;
+        transition: all 0.15s;
+    }
+    .listen-icon-btn:hover { background: #0d9488; color: white; }
+
+    /* ====== GAME VIEW (shared) ====== */
+    .game-view {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        max-width: 650px;
+    }
+    .game-view.active { display: flex; }
+
+    .stats {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #0f766e;
+        margin-bottom: 12px;
+        background: white;
+        padding: 10px 16px;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .stats span:last-child { color: #f97316; }
+
+    .progress-bar-outer {
+        width: 100%;
+        height: 8px;
+        background: #e2e8f0;
+        border-radius: 6px;
+        overflow: hidden;
+        margin-bottom: 16px;
+    }
+    .progress-bar-inner {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #0d9488, #14b8a6, #f97316);
+        border-radius: 6px;
+        transition: width 0.4s ease;
+    }
+
+    .instruction {
+        text-align: center;
+        color: #475569;
+        font-size: 0.88rem;
+        font-weight: 600;
+        margin-bottom: 14px;
+        background: #f8fafc;
+        padding: 8px 14px;
+        border-radius: 8px;
+        border-left: 3px solid #0d9488;
+        width: 100%;
+    }
+
+    .audio-btn {
+        background: linear-gradient(135deg, #0d9488, #0f766e);
+        color: white;
+        border: none;
+        padding: 16px 24px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 6px 16px rgba(13,148,136,0.35);
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 16px;
+        width: 100%;
+        max-width: 320px;
+    }
+    .audio-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(13,148,136,0.45); }
+    .audio-btn.small { padding: 10px 16px; font-size: 0.85rem; max-width: 200px; margin-bottom: 10px; }
+    .audio-btn.pulsing { animation: pulse 1.2s infinite; }
+    @keyframes pulse {
+        0%,100% { box-shadow: 0 6px 16px rgba(13,148,136,0.35); }
+        50% { box-shadow: 0 6px 24px rgba(13,148,136,0.65); }
+    }
+
+    /* ====== DICTATION + SPELLING ====== */
+    .type-area { width: 100%; margin-bottom: 14px; }
+    .type-area input {
+        width: 100%;
+        padding: 16px 18px;
+        font-size: 1.05rem;
+        border: 3px solid #cbd5e1;
+        border-radius: 12px;
+        outline: none;
+        transition: all 0.2s;
+        background: white;
+        font-family: inherit;
+        color: #134e4a;
+    }
+    .type-area input:focus { border-color: #0d9488; box-shadow: 0 0 0 4px rgba(13,148,136,0.15); }
+    .type-area input.correct { border-color: #16a34a; background: #f0fdf4; color: #14532d; }
+    .type-area input.wrong { border-color: #dc2626; background: #fef2f2; color: #7f1d1d; animation: shake 0.4s; }
+    @keyframes shake {
+        0%,100% { transform: translateX(0); }
+        25%,75% { transform: translateX(-6px); }
+        50% { transform: translateX(6px); }
+    }
+
+    .input-actions { display: flex; gap: 10px; width: 100%; margin-top: 10px; flex-wrap: wrap; }
+    .input-actions button { flex: 1; min-width: 100px; }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #0d9488, #0f766e);
+        color: white;
+        border: none;
+        padding: 14px 20px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.2s;
+        box-shadow: 0 4px 10px rgba(13,148,136,0.3);
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-secondary {
+        background: white;
+        color: #0f766e;
+        border: 2px solid #0d9488;
+        padding: 12px 18px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-secondary:hover { background: #f0fdfa; }
+
+    .btn-next {
+        background: linear-gradient(135deg, #16a34a, #15803d);
+        color: white;
+        border: none;
+        padding: 14px 28px;
+        font-size: 1rem;
+        font-weight: 700;
+        border-radius: 50px;
+        cursor: pointer;
+        display: none;
+        box-shadow: 0 4px 12px rgba(22,163,74,0.35);
+        margin-top: 14px;
+    }
+    .btn-next.show { display: inline-block; animation: pop 0.3s ease; }
+    @keyframes pop { 0%{transform:scale(0.8);} 100%{transform:scale(1);} }
+
+    .feedback {
+        margin-top: 14px;
+        font-size: 1rem;
+        font-weight: 700;
+        min-height: 44px;
+        text-align: center;
+        padding: 10px;
+        border-radius: 10px;
+        width: 100%;
+        transition: all 0.2s;
+    }
+    .feedback.correct { color: #14532d; background: #dcfce7; border-left: 4px solid #16a34a; }
+    .feedback.wrong { color: #7f1d1d; background: #fee2e2; border-left: 4px solid #dc2626; }
+    .feedback.neutral { color: #475569; background: #f1f5f9; }
+    .feedback .answer-reveal { display: block; margin-top: 6px; font-size: 0.85rem; opacity: 0.85; font-weight: 600; }
+
+    /* ====== QUIZ ====== */
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        width: 100%;
+    }
+    .card {
+        background: white;
+        border-radius: 12px;
+        padding: 16px 12px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        font-size: 0.92rem;
+        font-weight: 600;
+        min-height: 80px;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+        cursor: pointer;
+        border: 3px solid transparent;
+        transition: all 0.2s ease;
+        color: #134e4a;
+    }
+    .card:hover { border-color: #99f6e4; transform: translateY(-2px); }
+    .card.correct { border-color: #16a34a; background: #f0fdf4; color: #14532d; animation: pop 0.4s; }
+    .card.wrong { border-color: #dc2626; background: #fef2f2; color: #7f1d1d; animation: shake 0.4s; }
+
+    /* ====== END SCREEN ====== */
+    .end-screen {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        background: white;
+        padding: 30px 22px;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        text-align: center;
+        max-width: 480px;
+        width: 100%;
+        margin-top: 10px;
+    }
+    .end-screen.active { display: flex; }
+    .end-screen h2 { color: #0f766e; margin-bottom: 8px; font-size: 1.5rem; }
+    .end-screen p { font-size: 1rem; margin-bottom: 16px; color: #475569; }
+    .final-score-display { font-size: 3.5rem; font-weight: 900; color: #f97316; margin: 8px 0; }
+    .final-breakdown { width: 100%; margin: 16px 0; text-align: left; }
+    .breakdown-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.85rem; }
+    .breakdown-row .bd-label { width: 110px; font-weight: 700; color: #134e4a; }
+    .breakdown-row .bd-bar { flex: 1; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+    .breakdown-row .bd-bar-inner { height: 100%; background: linear-gradient(90deg, #14b8a6, #0d9488); border-radius: 4px; }
+    .breakdown-row .bd-val { width: 50px; text-align: right; font-weight: 700; color: #0f766e; }
+    .restart-btn {
+        background: linear-gradient(135deg, #f97316, #ea580c);
+        color: white;
+        border: none;
+        padding: 14px 28px;
+        font-size: 1rem;
+        font-weight: 700;
+        border-radius: 50px;
+        cursor: pointer;
+        margin-top: 8px;
+        box-shadow: 0 4px 12px rgba(249,115,22,0.35);
+    }
+
+    /* ====== HINT ====== */
+    .hint-box {
+        background: #fef3c7;
+        border-left: 4px solid #f59e0b;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #78350f;
+        margin-bottom: 12px;
+        width: 100%;
+        text-align: center;
+    }
+    .hint-box.letter-spacing { letter-spacing: 6px; font-family: 'Courier New', monospace; font-size: 1.05rem; }
+
+    @media (max-width: 480px) {
+        h1 { font-size: 1.15rem; }
+        .grid-container { grid-template-columns: 1fr; }
+        .card { min-height: 65px; font-size: 0.85rem; }
+        .stats { font-size: 0.82rem; padding: 8px 12px; }
+        .mode-btn { font-size: 0.65rem; padding: 7px 3px; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Unit 3 — Unusual Places</h1>
+    <p class="subtitle">Vocabulary Interactive · Tourism &amp; Geography</p>
+</header>
+
+<div class="mode-selector" id="modeSelector">
+    <button class="mode-btn active" data-mode="study">📘 Study</button>
+    <button class="mode-btn" data-mode="dictation">🎧 Dictation</button>
+    <button class="mode-btn" data-mode="spelling">✏️ Spelling</button>
+    <button class="mode-btn" data-mode="quiz">🎯 Quiz</button>
+    <button class="mode-btn" data-mode="final">🏆 Final</button>
+</div>
+
+<!-- ===== STUDY ===== -->
+<div class="study-container" id="studyView"></div>
+
+<!-- ===== DICTATION ===== -->
+<div class="game-view" id="dictationView">
+    <div class="stats">
+        <span>Sentence: <span id="dict-count">1</span>/<span id="dict-total">0</span></span>
+        <span>Score: <span id="dict-score">0</span></span>
+    </div>
+    <div class="progress-bar-outer"><div class="progress-bar-inner" id="dict-progress"></div></div>
+    <div class="instruction">🎧 Listen to the sentence and type exactly what you hear.</div>
+    <button class="audio-btn pulsing" id="dictAudioBtn" onclick="playDictation()">🔊 Play Audio</button>
+    <div class="type-area">
+        <input type="text" id="dictInput" placeholder="Type the sentence here..." autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <div class="input-actions">
+        <button class="btn-primary" id="dictCheckBtn" onclick="checkDictation()">Check ✓</button>
+        <button class="btn-secondary" id="dictSkipBtn" onclick="skipDictation()">Skip ⏭</button>
+    </div>
+    <div class="feedback neutral" id="dictFeedback">Press play and listen carefully.</div>
+    <button class="btn-next" id="dictNextBtn" onclick="nextDictation()">Next ➔</button>
+</div>
+
+<!-- ===== SPELLING ===== -->
+<div class="game-view" id="spellingView">
+    <div class="stats">
+        <span>Word: <span id="spell-count">1</span>/<span id="spell-total">0</span></span>
+        <span>Score: <span id="spell-score">0</span></span>
+    </div>
+    <div class="progress-bar-outer"><div class="progress-bar-inner" id="spell-progress"></div></div>
+    <div class="instruction">✏️ Listen to the word and spell it correctly.</div>
+    <button class="audio-btn pulsing" id="spellAudioBtn" onclick="playSpelling()">🔊 Play Word</button>
+    <button class="audio-btn small" id="spellLettersBtn" onclick="playSpellingLetters()">🔤 Spell by Letters</button>
+    <div class="hint-box" id="spellHint" style="display:none;"></div>
+    <div class="type-area">
+        <input type="text" id="spellInput" placeholder="Type the spelling..." autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <div class="input-actions">
+        <button class="btn-primary" id="spellCheckBtn" onclick="checkSpelling()">Check ✓</button>
+        <button class="btn-secondary" id="spellHintBtn" onclick="showSpellHint()">💡 Hint</button>
+        <button class="btn-secondary" id="spellSkipBtn" onclick="skipSpelling()">Skip ⏭</button>
+    </div>
+    <div class="feedback neutral" id="spellFeedback">Press play and type the word.</div>
+    <button class="btn-next" id="spellNextBtn" onclick="nextSpelling()">Next ➔</button>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div class="game-view" id="quizView">
+    <div class="stats">
+        <span>Question: <span id="quiz-count">1</span>/<span id="quiz-total">0</span></span>
+        <span>Score: <span id="quiz-score">0</span></span>
+    </div>
+    <div class="progress-bar-outer"><div class="progress-bar-inner" id="quiz-progress"></div></div>
+    <div class="instruction" id="quizInstruction">Choose the correct word for the definition.</div>
+    <div class="feedback neutral" id="quizQuestion" style="font-size:1.05rem;font-weight:700;min-height:auto;">Loading...</div>
+    <div class="grid-container" id="quizGrid"></div>
+    <div class="feedback neutral" id="quizFeedback"></div>
+    <button class="btn-next" id="quizNextBtn" onclick="nextQuiz()">Next ➔</button>
+</div>
+
+<!-- ===== FINAL ===== -->
+<div class="end-screen" id="finalView">
+    <h2>🎉 Unit 3 Complete!</h2>
+    <p>You finished the vocabulary practice for Unusual Places.</p>
+    <div class="final-score-display" id="finalScoreBig">0%</div>
+    <div class="final-breakdown" id="finalBreakdown"></div>
+    <div class="feedback" id="finalMessage" style="width:100%;"></div>
+    <button class="restart-btn" onclick="restartAll()">Restart All 🔁</button>
+</div>
+
+<script>
+// ============================================================
+// VOCABULARY DATA
+// ============================================================
+const vocabulary = [
+    // --- TOURISM ---
+    { word: "Destination", translation: "Destino", def: "The place where someone is going on a trip.", category: "Tourism" },
+    { word: "Attraction", translation: "Atracción", def: "A place or thing that people want to visit.", category: "Tourism" },
+    { word: "Landmark", translation: "Punto de referencia", def: "A famous building or place that helps identify a location.", category: "Tourism" },
+    { word: "Souvenir", translation: "Recuerdo", def: "Something you buy to remember a trip.", category: "Tourism" },
+    { word: "Accommodation", translation: "Alojamiento", def: "A place to stay, such as a hotel or hostel.", category: "Tourism" },
+    { word: "Resort", translation: "Centro turístico", def: "A place where people go for holidays and relaxation.", category: "Tourism" },
+    { word: "Sightseeing", translation: "Visitas turísticas", def: "Visiting interesting places as a tourist.", category: "Tourism" },
+    { word: "Itinerary", translation: "Itinerario", def: "A plan of a journey with places to visit.", category: "Tourism" },
+    { word: "Guide", translation: "Guía", def: "A person who shows tourists around.", category: "Tourism" },
+    { word: "Tourism", translation: "Turismo", def: "The business of providing services for people on holiday.", category: "Tourism" },
+
+    // --- GEOGRAPHY ---
+    { word: "Landscape", translation: "Paisaje", def: "The visible features of an area of land.", category: "Geography" },
+    { word: "Climate", translation: "Clima", def: "The usual weather conditions in a place.", category: "Geography" },
+    { word: "Remote", translation: "Remoto / Apartado", def: "Far away from other places and people.", category: "Geography" },
+    { word: "Exotic", translation: "Exótico", def: "Exciting and unusual because it is from a faraway place.", category: "Geography" },
+    { word: "Glacier", translation: "Glaciar", def: "A large mass of ice that moves slowly.", category: "Geography" },
+    { word: "Village", translation: "Pueblo / Aldea", def: "A small community in the countryside.", category: "Geography" },
+    { word: "Temple", translation: "Templo", def: "A building used for religious worship.", category: "Geography" },
+    { word: "Island", translation: "Isla", def: "A piece of land completely surrounded by water.", category: "Geography" },
+
+    // --- ADJECTIVES ---
+    { word: "Spectacular", translation: "Espectacular", def: "Very impressive and beautiful to look at.", category: "Adjectives" },
+    { word: "Unique", translation: "Único", def: "Being the only one of its kind.", category: "Adjectives" },
+    { word: "Crowded", translation: "Concurrido / Lleno", def: "Full of people.", category: "Adjectives" },
+    { word: "Peaceful", translation: "Tranquilo / Pacífico", def: "Quiet and calm.", category: "Adjectives" },
+    { word: "Ancient", translation: "Antiguo", def: "Very old; from a long time ago.", category: "Adjectives" },
+    { word: "Breathtaking", translation: "Impresionante", def: "So beautiful it takes your breath away.", category: "Adjectives" },
+
+    // --- ADVANCED ---
+    { word: "Sustainable", translation: "Sostenible", def: "Using resources without harming the environment.", category: "Advanced" },
+    { word: "Overcrowded", translation: "Sobrepoblado", def: "Too full of people.", category: "Advanced" },
+    { word: "Generation", translation: "Generación", def: "All the people born at about the same time.", category: "Advanced" },
+    { word: "Explore", translation: "Explorar", def: "To travel around a place to learn about it.", category: "Advanced" }
+];
+
+// ============================================================
+// DICTATION SENTENCES (from the Unit 3 reading)
+// ============================================================
+const dictationSentences = [
+    "Paris is a popular tourist destination in Europe.",
+    "The Eiffel Tower is a famous landmark in Paris.",
+    "I bought a souvenir from the local market.",
+    "The hotel provides comfortable accommodation for tourists.",
+    "The mountain landscape is breathtaking and beautiful.",
+    "The climate in the desert is very dry and hot.",
+    "They visited a remote village in the mountains.",
+    "The ice hotel is a unique place to stay in Sweden.",
+    "We visited an ancient temple in Kyoto, Japan.",
+    "The beach is very crowded in summer.",
+    "The countryside is peaceful and quiet.",
+    "The itinerary includes three cities in five days.",
+    "The tour guide explained the history of the temple.",
+    "The glacier is melting because of climate change.",
+    "Many travelers explore exotic islands in the Pacific."
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let currentMode = 'study';
+
+// Dictation
+let dictWords = [];
+let dictIndex = 0;
+let dictScore = 0;
+let dictCorrect = 0;
+let dictAnswered = false;
+
+// Spelling
+let spellWords = [];
+let spellIndex = 0;
+let spellScore = 0;
+let spellCorrect = 0;
+let spellAnswered = false;
+let spellHintUsed = false;
+
+// Quiz
+let quizWords = [];
+let quizIndex = 0;
+let quizScore = 0;
+let quizCorrect = 0;
+let quizAnswered = false;
+let quizOptions = [];
+
+// ============================================================
+// UTILS
+// ============================================================
+function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
+function normalize(str) {
+    return str.toLowerCase().replace(/[.,!?;:'"]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function similarity(a, b) {
+    const wa = normalize(a).split(' ').filter(Boolean);
+    const wb = normalize(b).split(' ').filter(Boolean);
+    if (wa.length === 0) return 0;
+    let matches = 0;
+    const used = new Set();
+    wa.forEach(w => {
+        for (let i = 0; i < wb.length; i++) {
+            if (!used.has(i) && wb[i] === w) { matches++; used.add(i); break; }
+        }
+    });
+    return matches / Math.max(wa.length, wb.length);
+}
+
+function speak(text, rate = 0.85) {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = rate;
+    u.pitch = 1;
+    window.speechSynthesis.speak(u);
+}
+
+function speakSpelled(word) {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const letters = word.toUpperCase().split('').join(', ');
+    const u = new SpeechSynthesisUtterance(letters + ', ' + word);
+    u.lang = 'en-US';
+    u.rate = 0.75;
+    u.pitch = 1;
+    window.speechSynthesis.speak(u);
+}
+
+// ============================================================
+// MODE SWITCHER
+// ============================================================
+document.getElementById('modeSelector').addEventListener('click', e => {
+    const btn = e.target.closest('.mode-btn');
+    if (!btn) return;
+    switchMode(btn.dataset.mode);
+});
+
+function switchMode(mode) {
+    currentMode = mode;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+
+    document.getElementById('studyView').style.display = 'none';
+    document.getElementById('dictationView').classList.remove('active');
+    document.getElementById('spellingView').classList.remove('active');
+    document.getElementById('quizView').classList.remove('active');
+    document.getElementById('finalView').classList.remove('active');
+
+    if (mode === 'study') {
+        document.getElementById('studyView').style.display = 'grid';
+    } else if (mode === 'dictation') {
+        document.getElementById('dictationView').classList.add('active');
+        if (dictWords.length === 0 || dictIndex >= dictWords.length) startDictation();
+    } else if (mode === 'spelling') {
+        document.getElementById('spellingView').classList.add('active');
+        if (spellWords.length === 0 || spellIndex >= spellWords.length) startSpelling();
+    } else if (mode === 'quiz') {
+        document.getElementById('quizView').classList.add('active');
+        if (quizWords.length === 0 || quizIndex >= quizWords.length) startQuiz();
+    } else if (mode === 'final') {
+        document.getElementById('finalView').classList.add('active');
+        renderFinal();
+    }
+}
+
+// ============================================================
+// STUDY VIEW
+// ============================================================
+function renderStudy() {
+    const container = document.getElementById('studyView');
+    const categories = ['Tourism', 'Geography', 'Adjectives', 'Advanced'];
+    const categoryLabels = {
+        'Tourism': '🏝️ Tourism & Travel',
+        'Geography': '🌍 Geography & Landscape',
+        'Adjectives': '✨ Descriptive Adjectives',
+        'Advanced': '🚀 Advanced Vocabulary'
+    };
+    let html = '';
+    categories.forEach(cat => {
+        const items = vocabulary.filter(v => v.category === cat);
+        if (items.length === 0) return;
+        html += `<div class="category-title">${categoryLabels[cat]}</div>`;
+        items.forEach(item => {
+            html += `<div class="study-card">
+                <div class="study-info">
+                    <h3>${item.word}</h3>
+                    <p class="trans">${item.translation}</p>
+                    <p class="def">${item.def}</p>
+                </div>
+                <button class="listen-icon-btn" onclick="speak('${item.word.replace(/'/g,"\\'")}')">🔊</button>
+            </div>`;
+        });
+    });
+    container.innerHTML = html;
+}
+
+// ============================================================
+// DICTATION SECTION
+// ============================================================
+function startDictation() {
+    dictWords = shuffle([...dictationSentences]);
+    dictIndex = 0;
+    dictScore = 0;
+    dictCorrect = 0;
+    document.getElementById('dict-total').textContent = dictWords.length;
+    document.getElementById('dict-score').textContent = 0;
+    loadDictationRound();
+}
+
+function loadDictationRound() {
+    if (dictIndex >= dictWords.length) {
+        document.getElementById('dictFeedback').className = 'feedback correct';
+        document.getElementById('dictFeedback').textContent = '🎉 Dictation complete! Moving to results...';
+        setTimeout(() => {
+            document.getElementById('dictFeedback').className = 'feedback correct';
+            document.getElementById('dictFeedback').innerHTML = `✅ Dictation done! You got <strong>${dictCorrect}/${dictWords.length}</strong>.`;
+            document.getElementById('dictNextBtn').textContent = 'Go to Spelling ➔';
+            document.getElementById('dictNextBtn').classList.add('show');
+            document.getElementById('dictNextBtn').onclick = () => switchMode('spelling');
+        }, 500);
+        return;
+    }
+
+    dictAnswered = false;
+    const input = document.getElementById('dictInput');
+    input.value = '';
+    input.className = '';
+    input.disabled = false;
+    document.getElementById('dict-count').textContent = dictIndex + 1;
+    document.getElementById('dict-progress').style.width = ((dictIndex / dictWords.length) * 100) + '%';
+    document.getElementById('dictFeedback').className = 'feedback neutral';
+    document.getElementById('dictFeedback').textContent = 'Press play and listen carefully.';
+    document.getElementById('dictNextBtn').classList.remove('show');
+    document.getElementById('dictNextBtn').textContent = 'Next ➔';
+    document.getElementById('dictCheckBtn').disabled = false;
+    document.getElementById('dictSkipBtn').disabled = false;
+    input.focus();
+
+    setTimeout(() => playDictation(), 400);
+}
+
+function playDictation() {
+    if (dictIndex < dictWords.length) speak(dictWords[dictIndex], 0.85);
+}
+
+function checkDictation() {
+    if (dictAnswered) return;
+    const input = document.getElementById('dictInput');
+    const answer = dictWords[dictIndex];
+    const typed = input.value;
+    if (!typed.trim()) {
+        document.getElementById('dictFeedback').className = 'feedback wrong';
+        document.getElementById('dictFeedback').textContent = 'Please type what you hear before checking.';
+        return;
+    }
+    dictAnswered = true;
+    const sim = similarity(typed, answer);
+    const correct = sim >= 0.8;
+
+    if (correct) {
+        input.classList.add('correct');
+        const points = sim === 1 ? 10 : 8;
+        dictScore += points;
+        dictCorrect++;
+        document.getElementById('dict-score').textContent = dictScore;
+        document.getElementById('dictFeedback').className = 'feedback correct';
+        document.getElementById('dictFeedback').innerHTML = `✅ Correct! (+${points} pts)<span class="answer-reveal">"${answer}"</span>`;
+    } else {
+        input.classList.add('wrong');
+        document.getElementById('dictFeedback').className = 'feedback wrong';
+        document.getElementById('dictFeedback').innerHTML = `❌ Not quite. <span class="answer-reveal">Correct: "${answer}"</span>`;
+    }
+    input.disabled = true;
+    document.getElementById('dictCheckBtn').disabled = true;
+    document.getElementById('dictSkipBtn').disabled = true;
+    document.getElementById('dictNextBtn').classList.add('show');
+}
+
+function skipDictation() {
+    if (dictAnswered) return;
+    dictAnswered = true;
+    const answer = dictWords[dictIndex];
+    document.getElementById('dictInput').disabled = true;
+    document.getElementById('dictFeedback').className = 'feedback wrong';
+    document.getElementById('dictFeedback').innerHTML = `⏭ Skipped. <span class="answer-reveal">Correct: "${answer}"</span>`;
+    document.getElementById('dictCheckBtn').disabled = true;
+    document.getElementById('dictSkipBtn').disabled = true;
+    document.getElementById('dictNextBtn').classList.add('show');
+}
+
+function nextDictation() {
+    dictIndex++;
+    loadDictationRound();
+}
+
+// Allow Enter key
+document.getElementById('dictInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+        if (dictAnswered) nextDictation();
+        else checkDictation();
+    }
+});
+
+// ============================================================
+// SPELLING SECTION
+// ============================================================
+function startSpelling() {
+    spellWords = shuffle([...vocabulary]);
+    spellIndex = 0;
+    spellScore = 0;
+    spellCorrect = 0;
+    document.getElementById('spell-total').textContent = spellWords.length;
+    document.getElementById('spell-score').textContent = 0;
+    loadSpellingRound();
+}
+
+function loadSpellingRound() {
+    if (spellIndex >= spellWords.length) {
+        document.getElementById('spellFeedback').className = 'feedback correct';
+        document.getElementById('spellFeedback').innerHTML = `✅ Spelling done! You got <strong>${spellCorrect}/${spellWords.length}</strong>.`;
+        document.getElementById('spellNextBtn').textContent = 'Go to Quiz ➔';
+        document.getElementById('spellNextBtn').classList.add('show');
+        document.getElementById('spellNextBtn').onclick = () => switchMode('quiz');
+        return;
+    }
+
+    spellAnswered = false;
+    spellHintUsed = false;
+    const input = document.getElementById('spellInput');
+    input.value = '';
+    input.className = '';
+    input.disabled = false;
+    document.getElementById('spell-count').textContent = spellIndex + 1;
+    document.getElementById('spell-progress').style.width = ((spellIndex / spellWords.length) * 100) + '%';
+    document.getElementById('spellFeedback').className = 'feedback neutral';
+    document.getElementById('spellFeedback').textContent = 'Press play and type the word.';
+    document.getElementById('spellNextBtn').classList.remove('show');
+    document.getElementById('spellNextBtn').textContent = 'Next ➔';
+    document.getElementById('spellCheckBtn').disabled = false;
+    document.getElementById('spellSkipBtn').disabled = false;
+    document.getElementById('spellHintBtn').disabled = false;
+    document.getElementById('spellHint').style.display = 'none';
+    input.focus();
+
+    setTimeout(() => playSpelling(), 400);
+}
+
+function playSpelling() {
+    if (spellIndex < spellWords.length) speak(spellWords[spellIndex].word, 0.8);
+}
+
+function playSpellingLetters() {
+    if (spellIndex < spellWords.length) speakSpelled(spellWords[spellIndex].word);
+}
+
+function showSpellHint() {
+    if (spellAnswered || spellHintUsed) return;
+    spellHintUsed = true;
+    const word = spellWords[spellIndex].word;
+    const hint = word.charAt(0).toUpperCase() + ' _'.repeat(word.length - 1);
+    const hintBox = document.getElementById('spellHint');
+    hintBox.textContent = '💡 ' + hint;
+    hintBox.classList.add('letter-spacing');
+    hintBox.style.display = 'block';
+    document.getElementById('spellHintBtn').disabled = true;
+}
+
+function checkSpelling() {
+    if (spellAnswered) return;
+    const input = document.getElementById('spellInput');
+    const answer = spellWords[spellIndex].word;
+    const typed = input.value.trim();
+    if (!typed) {
+        document.getElementById('spellFeedback').className = 'feedback wrong';
+        document.getElementById('spellFeedback').textContent = 'Please type the word first.';
+        return;
+    }
+    spellAnswered = true;
+    const correct = typed.toLowerCase() === answer.toLowerCase();
+
+    if (correct) {
+        input.classList.add('correct');
+        const points = spellHintUsed ? 5 : 10;
+        spellScore += points;
+        spellCorrect++;
+        document.getElementById('spell-score').textContent = spellScore;
+        document.getElementById('spellFeedback').className = 'feedback correct';
+        document.getElementById('spellFeedback').innerHTML = `✅ Perfect spelling! (+${points} pts)`;
+    } else {
+        input.classList.add('wrong');
+        document.getElementById('spellFeedback').className = 'feedback wrong';
+        document.getElementById('spellFeedback').innerHTML = `❌ Incorrect. <span class="answer-reveal">Correct spelling: <strong>${answer}</strong></span>`;
+    }
+    input.disabled = true;
+    document.getElementById('spellCheckBtn').disabled = true;
+    document.getElementById('spellSkipBtn').disabled = true;
+    document.getElementById('spellHintBtn').disabled = true;
+    document.getElementById('spellNextBtn').classList.add('show');
+}
+
+function skipSpelling() {
+    if (spellAnswered) return;
+    spellAnswered = true;
+    const answer = spellWords[spellIndex].word;
+    document.getElementById('spellInput').disabled = true;
+    document.getElementById('spellFeedback').className = 'feedback wrong';
+    document.getElementById('spellFeedback').innerHTML = `⏭ Skipped. <span class="answer-reveal">Correct: <strong>${answer}</strong></span>`;
+    document.getElementById('spellCheckBtn').disabled = true;
+    document.getElementById('spellSkipBtn').disabled = true;
+    document.getElementById('spellHintBtn').disabled = true;
+    document.getElementById('spellNextBtn').classList.add('show');
+}
+
+function nextSpelling() {
+    spellIndex++;
+    loadSpellingRound();
+}
+
+document.getElementById('spellInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+        if (spellAnswered) nextSpelling();
+        else checkSpelling();
+    }
+});
+
+// ============================================================
+// QUIZ SECTION
+// ============================================================
+function startQuiz() {
+    quizWords = shuffle([...vocabulary]);
+    quizIndex = 0;
+    quizScore = 0;
+    quizCorrect = 0;
+    document.getElementById('quiz-total').textContent = quizWords.length;
+    document.getElementById('quiz-score').textContent = 0;
+    loadQuizRound();
+}
+
+function loadQuizRound() {
+    if (quizIndex >= quizWords.length) {
+        document.getElementById('quizFeedback').className = 'feedback correct';
+        document.getElementById('quizFeedback').innerHTML = `✅ Quiz done! You got <strong>${quizCorrect}/${quizWords.length}</strong>.`;
+        document.getElementById('quizGrid').innerHTML = '';
+        document.getElementById('quizQuestion').textContent = 'Quiz complete!';
+        document.getElementById('quizNextBtn').textContent = 'View Final Results ➔';
+        document.getElementById('quizNextBtn').classList.add('show');
+        document.getElementById('quizNextBtn').onclick = () => switchMode('final');
+        return;
+    }
+
+    quizAnswered = false;
+    const target = quizWords[quizIndex];
+    document.getElementById('quiz-count').textContent = quizIndex + 1;
+    document.getElementById('quiz-progress').style.width = ((quizIndex / quizWords.length) * 100) + '%';
+    document.getElementById('quizFeedback').className = 'feedback neutral';
+    document.getElementById('quizFeedback').textContent = '';
+    document.getElementById('quizNextBtn').classList.remove('show');
+    document.getElementById('quizNextBtn').textContent = 'Next ➔';
+    document.getElementById('quizQuestion').innerHTML = `<span style="color:#0f766e;font-size:0.8rem;display:block;margin-bottom:4px;">DEFINITION</span>${target.def}`;
+
+    const distractors = shuffle(vocabulary.filter(v => v.word !== target.word)).slice(0, 3);
+    quizOptions = shuffle([target, ...distractors]);
+
+    const grid = document.getElementById('quizGrid');
+    grid.innerHTML = '';
+    quizOptions.forEach(opt => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.textContent = opt.word;
+        card.onclick = () => checkQuiz(opt, card);
+        grid.appendChild(card);
+    });
+}
+
+function checkQuiz(selected, cardEl) {
+    if (quizAnswered) return;
+    quizAnswered = true;
+    const target = quizWords[quizIndex];
+    if (selected.word === target.word) {
+        cardEl.classList.add('correct');
+        quizScore += 10;
+        quizCorrect++;
+        document.getElementById('quiz-score').textContent = quizScore;
+        document.getElementById('quizFeedback').className = 'feedback correct';
+        document.getElementById('quizFeedback').innerHTML = `✅ Correct! <strong>${target.word}</strong> = ${target.translation}`;
+    } else {
+        cardEl.classList.add('wrong');
+        document.querySelectorAll('#quizGrid .card').forEach(c => {
+            if (c.textContent === target.word) c.classList.add('correct');
+        });
+        document.getElementById('quizFeedback').className = 'feedback wrong';
+        document.getElementById('quizFeedback').innerHTML = `❌ Wrong. The correct answer is <strong>${target.word}</strong>.`;
+    }
+    document.getElementById('quizNextBtn').classList.add('show');
+}
+
+function nextQuiz() {
+    quizIndex++;
+    loadQuizRound();
+}
+
+// ============================================================
+// FINAL VIEW
+// ============================================================
+function renderFinal() {
+    const dictPct = dictWords.length ? Math.round((dictCorrect / dictWords.length) * 100) : 0;
+    const spellPct = spellWords.length ? Math.round((spellCorrect / spellWords.length) * 100) : 0;
+    const quizPct = quizWords.length ? Math.round((quizCorrect / quizWords.length) * 100) : 0;
+    const overall = Math.round((dictPct + spellPct + quizPct) / 3);
+
+    document.getElementById('finalScoreBig').textContent = overall + '%';
+
+    const breakdown = document.getElementById('finalBreakdown');
+    breakdown.innerHTML = `
+        <div class="breakdown-row"><div class="bd-label">🎧 Dictation</div><div class="bd-bar"><div class="bd-bar-inner" style="width:${dictPct}%"></div></div><div class="bd-val">${dictPct}%</div></div>
+        <div class="breakdown-row"><div class="bd-label">✏️ Spelling</div><div class="bd-bar"><div class="bd-bar-inner" style="width:${spellPct}%"></div></div><div class="bd-val">${spellPct}%</div></div>
+        <div class="breakdown-row"><div class="bd-label">🎯 Quiz</div><div class="bd-bar"><div class="bd-bar-inner" style="width:${quizPct}%"></div></div><div class="bd-val">${quizPct}%</div></div>
+    `;
+
+    const msg = document.getElementById('finalMessage');
+    if (overall >= 80) {
+        msg.className = 'feedback correct';
+        msg.innerHTML = `🏆 <strong>Excellent!</strong> You mastered Unit 3 vocabulary!<br><span style="font-size:0.85rem;font-weight:600;">Keep practicing to keep your skills sharp.</span>`;
+    } else if (overall >= 60) {
+        msg.className = 'feedback neutral';
+        msg.innerHTML = `👍 <strong>Good effort!</strong> You're at ${overall}%. Review the weak sections and try again to reach 80%.`;
+    } else {
+        msg.className = 'feedback wrong';
+        msg.innerHTML = `📚 <strong>Keep practicing!</strong> You're at ${overall}%. Review the Study section and try again.`;
+    }
+}
+
+// ============================================================
+// RESTART
+// ============================================================
+function restartAll() {
+    dictWords = []; dictIndex = 0; dictScore = 0; dictCorrect = 0;
+    spellWords = []; spellIndex = 0; spellScore = 0; spellCorrect = 0;
+    quizWords = []; quizIndex = 0; quizScore = 0; quizCorrect = 0;
+    switchMode('study');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+window.addEventListener('load', () => {
+    renderStudy();
+    switchMode('study');
+});
+</script>
+</body>
+</html>
